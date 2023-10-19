@@ -1,0 +1,32 @@
+html, body {
+    margin: 0;
+    padding: 0;
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    max-width: 100%;
+    overflow-x: hidden;
+    box-sizing: border-box;
+}
+
+header {
+    background-image: url('assets/ai-bg.png');
+    background-repeat:no-repeat;
+    background-size: 100vw;
+    height: 100vh;
+}
+
+img[alt="ai-landing"]{
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 32vw;
+    height: auto;
+}
+img[alt="oshi-logo"]{
+    position: absolute;
+    width: 40%;
+}
+
+@media screen {
+    
+}
