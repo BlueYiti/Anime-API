@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="style/styles.css">
+        <link rel="icon" type="image/x-icon" href="assets/eye.png">
+        <title> Mima's watching :>>> </title>
+    </head>
+
+    <body>
+
+        <header>
+            <div class="slideshow-container">
+                <div class="slide" style="background-image: url('assets/oshinoko1.png');"></div>
+                <div class="slide" style="background-image: url('assets/oshinoko2.png');"></div>
+                <div class="slide" style="background-image: url('assets/oshinoko3.png');"></div>
+                <!-- will add pa if need -->
+            </div>
+            <a class="prev" onclick="plusSlides(-1)">&#9665;</a>
+            <a class="next" onclick="plusSlides(1)">&#9655;</a>
+        </header>
+
+        <nav>
+            <ul class="nav">
+                <li><a class="nav" href="#">Manga</a></li>
+                <li><a class="nav" href="#">Anime</a></li>
+            </ul>
+        </nav>
+       
+        <div class="navigation-tabs">
+            <span class="tab" onclick="currentSlide(1)"></span>
+            <span class="tab" onclick="currentSlide(2)"></span>
+        </div>
+
+        
+        <div class="container">
+        <div class="container-child">
+            <div class="trailer">
+                <h2> OSHI NO KO OFFICIAL TRAILER </h2>
+                <iframe width="600" height="315" src="https://www.youtube.com/embed/zntY4A4GPU0?si=CSOrrgrP9WJpQasK" title="Oshi No Ko" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+            </div>
+        </div>
+        <div class="container-child"></div>
+            <div class="trailer-synopsis">
+                <h2> Synopsis </h2>
+                <p> A doctor and his recently-deceased patient are reborn as twins to a famous Japanese musical idol and navigate the highs and lows of the Japanese entertainment industry as they grow up together through their lives.</p>
+            </div>
+        </div>
+        
+
+
+
+
+        
+        <script>
+            let slideIndex = 0;
+            showSlides();
+        
+            function showSlides() {
+                const slides = document.querySelectorAll('.slide');
+                slideIndex = (slideIndex + 1) % slides.length;
+        
+                slides.forEach((slide, index) => {
+                    slide.style.display = index === slideIndex ? "block" : "none";
+                });
+        
+                setTimeout(showSlides, 2000); // 2 seconds
+            }
+        </script>
+        
+      
+    </body>
+</html>
