@@ -3,7 +3,7 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <link rel="stylesheet" href="style/styles.css">
+        <link rel="stylesheet" href="csssniyana.css">
         <link rel="icon" type="image/x-icon" href="assets/eye.png">
         <title> Mima's watching :>>> </title>
     </head>
@@ -12,9 +12,9 @@
 
         <header>
             <div class="slideshow-container">
-                <div class="slide" style="background-image: url('assets/oshinoko1.png');"></div>
-                <div class="slide" style="background-image: url('assets/oshinoko2.png');"></div>
-                <div class="slide" style="background-image: url('assets/oshinoko3.png');"></div>
+                <div class="slide" style="background-image: url('nadagdagnapictures/oshinoko1.png');"></div>
+                <div class="slide" style="background-image: url('nadagdagnapictures/oshinoko2.png');"></div>
+                <div class="slide" style="background-image: url('nadagdagnapictures/oshinoko3.png');"></div>
                 <!-- will add pa if need -->
             </div>
             <a class="prev" onclick="plusSlides(-1)">&#9665;</a>

@@ -8,37 +8,88 @@ html, body {
     box-sizing: border-box;
 }
 
-header {
+/* THIS SECTION IS FOR THE LANDING PAGE */
+
+.landing {
+    position: block;
     background-image: url('assets/ai-bg.png');
     background-repeat:no-repeat;
     background-size: 100vw;
     height: 100vh;
 }
 
-header button{
-    border: none;
-    color: rgb(0, 0, 0);
-    padding: 15px 32px;
-    text-align: center;
-    text-decoration: none;
-    display: inline-block;
-    font-size: 16px;
-    margin: 4px 2px;
+.buttons{
+  display: block;
+}
+
+button {
+    align-items: center;
+    background-image: radial-gradient(100% 100% at 100% 0, #ff5ace 0, #9054ff 100%);
+    border: 0;
+    border-radius: 6px;
+    box-shadow: rgba(45, 35, 66, .4) 0 2px 4px,rgba(45, 35, 66, .3) 0 7px 13px -3px,rgba(58, 65, 111, .5) 0 -3px 0 inset;
+    color: #fff;
     cursor: pointer;
+    font-family: cantoria;
+    height: 100px;
+    justify-content: center;
+    list-style: none;
+    margin: 80px;
+    overflow: hidden;
+    padding-left: 50px;
+    padding-right: 50px;
+    position: inherit;
+    text-align: left;
+    text-decoration: none;
+    transition: box-shadow .15s,transform .15s;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: manipulation;
+    white-space: nowrap;
+    will-change: box-shadow,transform;
+    font-size: 80px;
+  }
+  
+  button:focus {
+    box-shadow: #ac3ce0 0 0 0 1.5px inset, rgba(45, 35, 66, .4) 0 2px 4px, rgba(45, 35, 66, .3) 0 7px 13px -3px, #ac3ce0 0 -3px 0 inset;
+  }
+  
+  button:hover {
+    box-shadow: rgba(45, 35, 66, .4) 0 4px 8px, rgba(45, 35, 66, .3) 0 7px 13px -3px, #ac3ce0 0 -3px 0 inset;
+    transform: translateY(-2px);
+  }
+  
+  button:active {
+    box-shadow: #ac3ce0 0 3px 7px inset;
+    transform: translateY(2px);
+  }
+
+.landing img{
+    position: absolute;
 }
 
 img[alt="ai-landing"]{
-    position: absolute;
-    right: 0;
     bottom: 0;
+    right: 0;
     width: 32vw;
     height: auto;
 }
+
+.landing h1{
+    color: white;
+    padding-top: 25px;
+    text-align: right;
+}
+
 img[alt="oshi-logo"]{
-    position: absolute;
+    right: 0;
     width: 40%;
 }
 
+.youtube-container{
+    height: 100vh;
+}
+
 @media screen {
     
 }
@@ -46,3 +97,26 @@ img[alt="oshi-logo"]{
 @media screen {
     
 }
+
+@font-face {
+    font-family: cantoria;
+    src: url(fonts/Cantoria\ MT\ Std\ Regular.otf);
+  }
+
+
+/* THIS SECTION ENDS FOR THE LANDING PAGE */
+
+
+/* THIS SECTION IS FOR THE TRAILER PAGE */
+
+/* THIS SECTION ENDS FOR THE TRAILER PAGE */
+
+
+/* THIS SECTION IS FOR THE MANGA PAGE */
+
+/* THIS SECTION ENDS FOR THE MANGA PAGE */
+
+
+/* THIS SECTION IS FOR THE SERIES PAGE */
+
+/* THIS SECTION ENDS FOR THE SERIES PAGE */
