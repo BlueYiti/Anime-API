@@ -11,3 +11,17 @@ fetch("https://youtube.googleapis.com/youtube/v3/search?part=snippet&channelId=U
         `
     }
 })
+
+let slideIndex = 0;
+showSlides();
+
+function showSlides() {
+    const slides = document.querySelectorAll('.slide');
+    slideIndex = (slideIndex + 1) % slides.length;
+
+    slides.forEach((slide, index) => {
+        slide.style.display = index === slideIndex ? "block" : "none";
+    });
+
+    setTimeout(showSlides, 2000); // 2 seconds
+}
