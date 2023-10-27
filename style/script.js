@@ -1,60 +1,65 @@
-fetch("https://youtube.googleapis.com/youtube/v3/search?part=snippet&channelId=UCQU4TNNY7GjsbMtsK4v6haA&maxResults=1&order=viewCount&key=AIzaSyDmR4Hv7QwgBjUh0zLX7OkWcayjGHeL2Og")
-.then((result)=>{
-    return result.json()
-}).then((data)=>{
-    console.log(data)
-    let videos = data.items
-    let videoContainer = document.querySelector(".youtube-container")
-    for(video of videos){
-        videoContainer.innerHTML += `
-            <img src=${video.snippet.thumbnails.high.url}>
-        `
-    }
-})
+document.addEventListener("DOMContentLoaded", function () {
+    const apiUrl = `https://api.jikan.moe/v4/anime/52034`;
 
-window.addEventListener('load', startSlideshow);
+    fetch(apiUrl)
+        .then(response => {
+            if (!response.ok) {
+                throw new Error(`Network response was not ok: ${response.status}`);
+            }
+            return response.json();
+        })
+        .then(data => {
+            console.log(data)
+            if (data) {
+                const animeDetails = document.getElementById("anime-details");
 
-function startSlideshow() {
-    showSlide(0); // Show the first slide
-}
+                animeDetails.innerHTML = `
+                    <h2>${data.data.title}</h2>
+                    <p>Synopsis: ${data.data.synopsis}</p>
+                    <p>Episodes: ${data.data.episodes}</p>
+                    <p>Type: ${data.data.type}</p>
+                    <p>Type: ${data.data.status}</p>
+                    <!-- Add more details as needed -->
+                `;
+            } else {
+                console.error("Anime data not found.");
+            }
+        })
+        .catch(error => {
+            console.error("Error fetching data:", error);
+        });
+});
 
-function showSlide(index) {
-    let slides = document.getElementsByClassName("mySlides");
-    let dots = document.getElementsByClassName("dot");
-    
-    for (let i = 0; i < slides.length; i++) {
-        slides[i].style.display = "none"; // Hide all slides
-        dots[i].classList.remove("active"); // Remove the "active" class from all dots
-    }
-    
-    slides[index].style.display = "block"; // Show the current slide
-    dots[index].classList.add("active"); // Add the "active" class to the current dot
-    
-    // Increment the slide index and loop back to the first slide if necessary
-    index++;
-    if (index >= slides.length) {
-        index = 0;
-    }
-    
-    // Use setTimeout to change slides automatically
-    setTimeout(() => {
-        showSlide(index);
-    }, 2000); // Change image every 2 seconds
-}
 
- const buttons = document.querySelectorAll('.button');
- const slideshowContainer = document.querySelector('.slideshow-container');
+/* THIS SECTIONS IS FOR THE BUTTONS */
 
- function setButtonOpaque() {
-    buttons.forEach(button => {
-        button.style.opacity = 0.7;
+function openNewTab(targetPath) {
+    return new Promise((resolve, reject) => {
+        const newTab = window.open(targetPath, '_blank');
+        if (newTab) {
+            resolve(newTab);
+        } else {
+            reject(new Error('Failed to open a new tab'));
+        }
     });
- }
+}
 
- function resetButtonOpacity() {
-    setButtonsOpaque();
- }
+function handleButtonClick(target) {
+    target.addEventListener('click', function () {
+        const targetPath = target.id + '.html';
 
- setButtonsOpaque();
+        openNewTab(targetPath)
+            .then((newTab) => {
+                console.log('New tab opened successfully:', newTab);
+                // You can add additional handling for a successful new tab opening here
+            })
+            .catch((error) => {
+                console.error('An error occurred while opening a new tab:', error);
+                // You can add custom error handling here, e.g., displaying an error message to the user
+            });
+    });
+}
 
- slideshowContainer.addEventListener('transitionstart', resetButtonOpacity);
+handleButtonClick(document.getElementById('info'));
+handleButtonClick(document.getElementById('manga'));
+handleButtonClick(document.getElementById('series'));

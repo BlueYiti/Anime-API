@@ -14,17 +14,10 @@ html, body {
   height: 100vh;
 }
 
-.mySlides {
-  display: none;
-  height: 100vh; /* Set the height to fill the vertical space */
-}
-
-/* Slideshow container */
-.slideshow-container {
-  position: relative;
-  margin: auto;
-  height: 100vh; /* Set the height to fill the vertical space */
-  max-height: 100%; /* Ensure the container doesn't overflow */
+iframe {
+  width: 100%;
+  height: 100vh;
+  filter: brightness(40%);
 }
 
 img {
@@ -33,42 +26,32 @@ img {
   object-fit: cover;
 }
 
-/* Fading animation */
-.fade {
-  animation-name: fade;
-  animation-duration: 1.5s;
-}
-
-@keyframes fade {
-  from {opacity: .4} 
-  to {opacity: 1}
-}
-
 .buttons{  
-  position: fixed;
-  animation: none;
-  animation-fill-mode: forwards;
+  position: relative;
+}
+
+.buttons-container{
+  position: absolute;
+  top: 50%; /* Adjust as needed to position the buttons vertically */
+  left: 12.5vw; /* Adjust as needed to position the buttons horizontally */
+  transform: translate(-50%, -50%);
+  z-index: 2;
 }
 
 button {
-  align-items: center;
+  position: relative;
   background-image: radial-gradient(100% 100% at 100% 0, #ff5ace 0, #9054ff 100%);
   border: 0;
   border-radius: 6px;
-  box-shadow: rgba(45, 35, 66, .4) 0 2px 4px,rgba(45, 35, 66, .3) 0 7px 13px -3px,rgba(58, 65, 111, .5) 0 -3px 0 inset;
+  box-shadow: rgba(45, 35, 66, .4) 0 2px 4px, rgba(45, 35, 66, .3) 0 7px 13px -3px, rgba(58, 65, 111, .5) 0 -3px 0 inset;
   color: #fff;
   cursor: pointer;
   font-family: cantoria;
-  height: 100px;
-  width: 325px;
-  margin: 62px;
-  padding-left: 50px;
-  padding-right: 50px;
-  transition: box-shadow .15s,transform .15s;
-  font-size: 80px;
-  z-index: 2;
-  transition: none;
-  opacity: 0.7;
+  height: 100px; /* Adjust the height as needed */
+  width: 220px; /* Adjust the width as needed */
+  margin: 56px; /* Adjust the margin as needed */
+  padding: 10px; /* Adjust the padding as needed */
+  font-size: 42px; /* Adjust the font size as needed */
 }
   
 button:focus {
@@ -103,36 +86,6 @@ img[alt="oshi-logo"]{
   height: auto;
 }
 
-.youtube-container{
-  height: 100vh;
-}
-
-/*THIS SECTION IS FOR SLIDE SHOW*/
-.slideshow-container {
-  width: 100%;
-  height: 100%;
-  position: relative;
-}
-
-.first-slide{
-  display: none;
-  width: 100%;
-  height: 100%;
-  text-align: center;
-  background-size: cover;
-  background-repeat:no-repeat;
-  background-size: 100vw;
-  background: url('assets/ai-bg.png');
-}
-
-.second-slide{
-  background-image: url('assets/ruby-and-aqua.png');
-}
-
-.second-slide{
-  background-image: url('assets/ai-point.jpg');
-}
-
 @media screen {
     
 }
@@ -149,23 +102,15 @@ img[alt="oshi-logo"]{
 /* THIS SECTION ENDS FOR THE LANDING PAGE */
 
 
-/* THIS SECTION IS FOR THE TRAILER PAGE */
-.characters{
-  width: 50%;
-  float: right;
-  margin-top: 10px;
-  margin: 20px;
-  position: absolute; top: 250px; right: 0px;
+/* THIS SECTION IS FOR THE INFO PAGE */
+#anime-details{
+  height: 100vh;
+  background-image: url('pics/ai-point.jpg');
+  background-repeat:no-repeat;
+  background-size:cover;
+  background-position:center
 }
-
-.trailer-synopsis {
-  width: 50%;
-  float: right;
-  margin: 20px;
-  position: absolute; top: 0px; right: 0px;
-  text-align: justify;
-}
-/* THIS SECTION ENDS FOR THE TRAILER PAGE */
+/* THIS SECTION ENDS FOR THE INFO PAGE */
 
 
 /* THIS SECTION IS FOR THE MANGA PAGE */
