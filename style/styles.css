@@ -11,39 +11,64 @@ html, body {
 /* THIS SECTION IS FOR THE LANDING PAGE */
 
 .landing {
-    height: 100vh;
+  height: 100vh;
 }
 
-.buttons{
+.mySlides {
+  display: none;
+  height: 100vh; /* Set the height to fill the vertical space */
+}
+
+/* Slideshow container */
+.slideshow-container {
+  position: relative;
+  margin: auto;
+  height: 100vh; /* Set the height to fill the vertical space */
+  max-height: 100%; /* Ensure the container doesn't overflow */
+}
+
+img {
+  width: 100%; /* Use width instead of height to ensure the aspect ratio is maintained */
+  height: 100%; /* Set the height to 100% to fill the container */
+  object-fit: cover;
+}
+
+/* Fading animation */
+.fade {
+  animation-name: fade;
+  animation-duration: 1.5s;
+}
+
+@keyframes fade {
+  from {opacity: .4} 
+  to {opacity: 1}
+}
+
+.buttons{  
   position: fixed;
+  animation: none;
+  animation-fill-mode: forwards;
 }
 
 button {
-    align-items: center;
-    background-image: radial-gradient(100% 100% at 100% 0, #ff5ace 0, #9054ff 100%);
-    border: 0;
-    border-radius: 6px;
-    box-shadow: rgba(45, 35, 66, .4) 0 2px 4px,rgba(45, 35, 66, .3) 0 7px 13px -3px,rgba(58, 65, 111, .5) 0 -3px 0 inset;
-    color: #fff;
-    cursor: pointer;
-    font-family: cantoria;
-    height: 100px;
-    justify-content: center;
-    list-style: none;
-    margin: 62px;
-    overflow: hidden;
-    padding-left: 50px;
-    padding-right: 50px;
-    position: inherit;
-    text-align: left;
-    text-decoration: none;
-    transition: box-shadow .15s,transform .15s;
-    user-select: none;
-    -webkit-user-select: none;
-    touch-action: manipulation;
-    white-space: nowrap;
-    will-change: box-shadow,transform;
-    font-size: 80px;
+  align-items: center;
+  background-image: radial-gradient(100% 100% at 100% 0, #ff5ace 0, #9054ff 100%);
+  border: 0;
+  border-radius: 6px;
+  box-shadow: rgba(45, 35, 66, .4) 0 2px 4px,rgba(45, 35, 66, .3) 0 7px 13px -3px,rgba(58, 65, 111, .5) 0 -3px 0 inset;
+  color: #fff;
+  cursor: pointer;
+  font-family: cantoria;
+  height: 100px;
+  width: 325px;
+  margin: 62px;
+  padding-left: 50px;
+  padding-right: 50px;
+  transition: box-shadow .15s,transform .15s;
+  font-size: 80px;
+  z-index: 2;
+  transition: none;
+  opacity: 0.7;
 }
   
 button:focus {
@@ -61,7 +86,7 @@ button:active {
 }
 
 .landing img{
-    position: fixed;
+  position: fixed;
 }
 
 img[alt="ai-landing"]{
@@ -106,23 +131,6 @@ img[alt="oshi-logo"]{
 
 .second-slide{
   background-image: url('assets/ai-point.jpg');
-}
-
-.prev, .next {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  cursor: pointer;
-  font-size: 20px;
-  padding: 15px;
-}
-
-.prev {
-  left: 0;
-}
-
-.next {
-  right: 0;
 }
 
 @media screen {
