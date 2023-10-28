@@ -3,29 +3,57 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <link rel="icon" type="image/x-icon" href="assets/pics/eye.png">
+        <link rel="icon" type="image/x-icon" href="assets/pics/mima-logo.png">
         <link rel="stylesheet" href="style/styles.css">
-        <title>Oshi No Ko</title>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+        <title>AniMima</title>
     </head>
     <body>
-        <div class="landing">
-            <div class="buttons-container">
-                <div class ="buttons">
-                    <button id="info">Info</button><br>
-                    <button id="manga">Manga</button><br>
-                    <button id="series">Series</button><br>
+        <div class="header">
+            <header>
+                <img src="assets/pics/mima-logo.png" alt="logo">
+                <h1>AniMima</h1>
+                <div class="logo"></div>
+                <div class="search-box">
+                    <form action="">
+                        <input type="text" name="search" id="srch" placeholder="Anime">
+                        <button type="button" onclick="getAnimeData()"><i class="fa fa-search"></i></button>
+                    </form>
+                </div> 
+            </header>
+        </div> 
+        
+        <div class="carousel">
+            <div class="carousel_inner">
+               <div class="carousel_item carousel_item__active">
+                  <img src="assets/pics/top 1.jpg" alt="" class="carousel_img">
+               </div>
+               <div class="carousel_item">
+                  <img src="assets/pics/top 2.jpg" alt="" class="carousel_img">
+               </div>
+               <div class="carousel_item">
+                  <img src="assets/pics/top 3.jpg" alt="" class="carousel_img">
+               </div>
+            </div>
+        </div>
+        
+        <div class="container-top">
+            <div class="top-ten">
+                <h2> Top 10 Anime <h2>
+            </div>
+        </div>
+
+        <div id="anime-data"></div>
+        
+        <footer class="footer">
+            <div class="container">
+                <img src="assets/pics/cute-dinosaur.gif" alt="cutie">
+                <div class="footer-col">
+                    <h4>About Animima</h4>
+                    <p>Welcome to our comprehensive anime platform, where you can freely explore an extensive collection of anime series and movies. Enjoy the convenience of searching for your favorite anime titles effortlessly, while also having the opportunity to delve into the captivating world of manga associated with specific anime. Dive deeper into the enchanting narratives by accessing detailed synopses, character profiles, and genre classifications of each anime, allowing you to fully immerse yourself in the diverse and enthralling universe of Japanese animation.</p>
                 </div>
             </div>
-            <iframe
-                width="560"
-                height="315"
-                src="https://www.youtube.com/embed/ZRtdQ81jPUQ?autoplay=1&controls=0&loop=1&disablekb=0"
-                frameborder="0"
-                allowfullscreen
-            ></iframe>
-            <img src="assets/pics/ai-waist.png" alt="ai-landing">
-            <img src="assets/pics/oshi-logo.png" alt="oshi-logo">
-        </div>
+       </footer>
     </body>
     <script type="text/javascript" src="style/script.js"></script>
 </html>

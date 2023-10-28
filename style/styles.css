@@ -14,109 +14,289 @@ html, body {
   height: 100vh;
 }
 
-iframe {
+.header{
+  display: block;
+}
+
+header{
   width: 100%;
-  height: 100vh;
-  filter: brightness(40%);
+  height: 100px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: fixed;
+  z-index: 99;
+  box-shadow: 0 0 10px #000;
+  background: black;
 }
 
-img {
-  width: 100%; /* Use width instead of height to ensure the aspect ratio is maintained */
-  height: 100%; /* Set the height to 100% to fill the container */
-  object-fit: cover;
+img[alt="logo"]{
+  height: 50px;
+  width: 50px;
+  margin-left: 40px;
 }
 
-.buttons{  
-  position: relative;
-}
-
-.buttons-container{
-  position: absolute;
-  top: 50%; /* Adjust as needed to position the buttons vertically */
-  left: 12.5vw; /* Adjust as needed to position the buttons horizontally */
-  transform: translate(-50%, -50%);
-  z-index: 2;
-}
-
-button {
-  position: relative;
-  background-image: radial-gradient(100% 100% at 100% 0, #ff5ace 0, #9054ff 100%);
-  border: 0;
-  border-radius: 6px;
-  box-shadow: rgba(45, 35, 66, .4) 0 2px 4px, rgba(45, 35, 66, .3) 0 7px 13px -3px, rgba(58, 65, 111, .5) 0 -3px 0 inset;
+i{
   color: #fff;
   cursor: pointer;
-  font-family: cantoria;
-  height: 100px; /* Adjust the height as needed */
-  width: 220px; /* Adjust the width as needed */
-  margin: 56px; /* Adjust the margin as needed */
-  padding: 10px; /* Adjust the padding as needed */
-  font-size: 42px; /* Adjust the font size as needed */
-}
-  
-button:focus {
-  box-shadow: #ac3ce0 0 0 0 1.5px inset, rgba(45, 35, 66, .4) 0 2px 4px, rgba(45, 35, 66, .3) 0 7px 13px -3px, #ac3ce0 0 -3px 0 inset;
 }
 
-button:hover {
-  box-shadow: rgba(45, 35, 66, .4) 0 4px 8px, rgba(45, 35, 66, .3) 0 7px 13px -3px, #ac3ce0 0 -3px 0 inset;
-  transform: translateY(-2px);
+header h1{
+  color: white;
+  font-family: alatsi;
 }
 
-button:active {
-  box-shadow: #ac3ce0 0 3px 7px inset;
-  transform: translateY(2px);
+header .logo{
+  flex: 1;
+  color: #fff;
+  margin-left: 50px;
 }
 
-.landing img{
-  position: fixed;
+header .search-box{
+  flex: 1;
+  position: relative;
+  margin-right: 60px;
 }
 
-img[alt="ai-landing"]{
-  bottom: 0;
-  right: 0;
-  width: 32vw;
-  height: auto;
+.search-box input{
+  width: 80%;
+  height: 40px;
+  border: none;
+  outline: none;
+  background: #f2f2f2;
+  border-radius: 30px;
+  color: gray;
+  font-size: 16px;
+  text-align: center;
+  float: right;
 }
 
-img[alt="oshi-logo"]{
+.search-box button{
+  cursor: pointer;
+  width: 40px;
+  height: 40px;
+  border-radius: 30px;
+  border: none;
+  position: absolute;
   top: 0;
   right: 0;
-  width: 32vw;
-  height: auto;
+  transform: scale(0.9);
+  background: green;
 }
 
-@media screen {
-    
+.carousel_inner{
+  width: 100%;
+  overflow: hidden;
 }
 
-@media screen {
-    
+.carousel_inner::after{
+  content: "";
+  display: block;
+  clear: both;
 }
 
-@font-face {
-  font-family: cantoria;
-  src: url(fonts/Cantoria\ MT\ Std\ Regular.otf);
-} 
+.carousel_item{
+  position: relative;
+  float: left;
+  display: none;
+  width: 100%;
+  margin-right: -100%;
+}
+
+/* slide effect */
+.carousel_item__active,
+.carousel_item__pos_next{
+  display: block;
+}
+
+.carousel_item__pos_next{
+  left: 100%;
+}
+
+.carousel_item__next{
+  transform: translateX(-100%);
+  transition: transform .5s ease-in-out;
+}
+
+/* fade effect */
+.carousel__fade .carousel_item__pos_next{
+  left: 0;
+  opacity: 0;
+}
+
+.carousel__fade .carousel_item__next{
+  transform: none;
+  opacity: 1;
+  transition: opacity .5s ease-in-out;
+}
+
+.carousel__fade .carousel_item__active.carousel_item__next{
+  opacity: 0;
+}
+
+/* carousel */
+.carousel_img{
+  display: block;
+  width: 100%;
+}
+
+#anime-card{
+  padding: 50px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  margin: 0 auto;
+  background-color: #f9f9f9;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  transition: box-shadow 0.3s;
+  display: flex;
+  align-items: flex-start;
+}
+
+.anime-card h2{
+  font-family: alatsi;
+  padding: 50px;
+}
+/* Styles for hover effect */
+.anime-card:hover {
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.anime-card:hover {
+  opacity: 1;
+}
+
+/*For top 10 content*/
+.container-top{
+  max-width: 1170px;
+  height: 800px;
+	margin:auto;
+  margin-top: 100px;
+  margin-bottom: 100px ;
+  background-color: black;
+  padding: 70px;
+}
+
+.top-ten h2{
+  color: #f2f2f2;
+  text-align: center;
+  font-family: alatsi;
+}
+
+.top-ten{
+  max-width: 1170px;
+	margin:auto;
+  margin-top: 5px;
+  margin-bottom: 100px ;
+  background-color: green;
+  padding: 10px;
+}
+
 
 /* THIS SECTION ENDS FOR THE LANDING PAGE */
 
-
-/* THIS SECTION IS FOR THE INFO PAGE */
-#anime-details{
-  height: 100vh;
-  background-repeat:no-repeat;
-  background-size:cover;
-  background-position:center
+/*THIS IS FOR ANIME.HTML*/
+.anime-details{
+  
 }
-/* THIS SECTION ENDS FOR THE INFO PAGE */
+
+.container-anime{
+  max-width: 1170px;
+  height: 1000px;
+	margin:auto;
+  margin-top: 200px;
+  margin-bottom: 100px ;
+  background-color: black;
+  padding: 70px;
+}
+
+.title-anime h2{
+  color: #f2f2f2;
+  text-align: center;
+  font-family: alatsi;
+}
+
+.title-anime{
+  max-width: 1170px;
+	margin:auto;
+  margin-top: 5px;
+  margin-bottom: 100px ;
+  background-color: green;
+  padding: 10px;
+}
 
 
-/* THIS SECTION IS FOR THE MANGA PAGE */
+/* THIS SECTION IS FOR THE FOOTER*/
 
-/* THIS SECTION ENDS FOR THE MANGA PAGE */
+.container{
+	max-width: 1170px;
+	margin:auto;
+}
+.row{
+	display: flex;
+	flex-wrap: wrap;
+}
+ul{
+	list-style: none;
+}
+.footer{
+	background-color: black;
+  padding: 70px 0;
+}
+.footer-col{
+   width: 65%;
+   padding: 0 15px;
+   height: 300px;
+}
+.footer-col h4{
+  font-family: alatsi;
+	font-size: 35px;
+	color: #ffffff;
+	text-transform: capitalize;
+	margin-bottom: 35px;
+	font-weight: 500;
+	position: relative;
+}
+
+.footer-col p{
+  font-size: 18px;
+  font-family: sans-serif;
+  color: #f2f2f2;
+}
+
+.footer-col h4::before{
+	content: '';
+	position: absolute;
+	left:0;
+	bottom: -10px;
+	background-color: green;
+	height: 2px;
+	box-sizing: border-box;
+	width: 226px;
+}
+
+img[alt="cutie"]{
+  height: 300px;
+  width: 340px;
+  float: right;
+  margin-right: -90px;
+}
 
 
-/* THIS SECTION IS FOR THE SERIES PAGE */
+/*responsive*/
+@media(max-width: 767px){
+  .footer-col{
+    width: 50%;
+    margin-bottom: 30px;
+  }
+}
 
-/* THIS SECTION ENDS FOR THE SERIES PAGE */
+@media(max-width: 574px){
+  .footer-col{
+    width: 100%;
+  }
+}
+
+@font-face {
+  font-family: alatsi;
+  src: url(fonts/Alatsi-Regular.ttf);
+} 
