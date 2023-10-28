@@ -1,33 +1,36 @@
 document.addEventListener("DOMContentLoaded", function () {
-    const apiUrl = `https://api.jikan.moe/v4/anime/52034`;
+    const apiUrl = `https://api.jikan.moe/v4/top/anime`;
 
     fetch(apiUrl)
-        .then(response => {
-            if (!response.ok) {
-                throw new Error(`Network response was not ok: ${response.status}`);
-            }
-            return response.json();
-        })
-        .then(data => {
-            console.log(data)
-            if (data) {
-                const animeDetails = document.getElementById("anime-details");
-
+    .then(response => {
+        if (!response.ok) {
+            throw new Error(`Network response was not ok: ${response.status}`);
+        }
+        return response.json();
+    })
+    .then(data => {
+        console.log(data)
+        if (data) {
+            const animeDetails = document.getElementById("anime-details");
+            const totalAnimeCount = data.pagination.items.count;
+            console.log(`Total count of anime: ${totalAnimeCount}`);
+            for (let i = 1; i <= totalAnimeCount; i++) {
                 animeDetails.innerHTML = `
-                    <h2>${data.data.title}</h2>
-                    <p>Synopsis: ${data.data.synopsis}</p>
-                    <p>Episodes: ${data.data.episodes}</p>
-                    <p>Type: ${data.data.type}</p>
-                    <p>Type: ${data.data.status}</p>
-                    <!-- Add more details as needed -->
-                `;
-            } else {
-                console.error("Anime data not found.");
+                <h2>${data.data[i].title}</h2>
+                <p>Synopsis: ${data[i].synopsis}</p>
+                <p>Episodes: ${data[i].episodes}</p>
+                <p>Type: ${data[i].type}</p>
+                <p>Type: ${data[i].status}</p>
+                <!-- Add more details as needed -->
+            `;
             }
-        })
-        .catch(error => {
-            console.error("Error fetching data:", error);
-        });
+        } else {
+            console.error("Anime data not found.");
+        }
+    })
+    .catch(error => {
+        console.error("Error fetching data:", error);
+    });
 });
 
 
