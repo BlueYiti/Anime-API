@@ -12,22 +12,36 @@
         <div class="header">
             <header>
                 <img src="assets/pics/mima-logo.png" alt="logo">
-                <h1>AniMima</h1>
-                <div class="logo"></div>
+                
+                <a href="index.html">
+                    <h1>AniMima</h1>
+                    <div class="logo"></div>
+                </a>
+
+                <a href="manga.html">
+                    Press me For Manga
+                </a>
+
                 <div class="search-box">
                     <form action="">
                         <input type="text" name="search" id="srch" placeholder="Anime">
-                        <button type="button" onclick="getAnimeData()"><i class="fa fa-search"></i></button>
+                        <button type="button" onclick="validateAndSearch()"><i class="fa fa-search"></i></button>
                     </form>
-                </div> 
+                </div>
+                
+                <div class="error-overlay" id="error-overlay">
+                    <div class="error-box">
+                        <h2 id="error-message">Please enter an Anime</h2>
+                        <button id="error-ok-button" onclick="hideError()">OK</button>
+                    </div>
+                </div>
+               
             </header>
         </div>
         
         <div class="container-anime">
             <div class="title-anime">
-            <h2>title</h2>
-                <div class="anime-details">
-                </div>
+                <h2>title</h2>
             </div>
         </div>
 

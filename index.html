@@ -12,21 +12,37 @@
         <div class="header">
             <header>
                 <img src="assets/pics/mima-logo.png" alt="logo">
-                <h1>AniMima</h1>
-                <div class="logo"></div>
+                
+                <a href="index.html">
+                    <h1>AniMima</h1>
+                    <div class="logo"></div>
+                </a>
+
+                <a href="manga.html">
+                    Press me For Manga
+                </a>
+
                 <div class="search-box">
                     <form action="">
                         <input type="text" name="search" id="srch" placeholder="Anime">
-                        <button type="button" onclick="getAnimeData()"><i class="fa fa-search"></i></button>
+                        <button type="button" onclick="validateAndSearch()"><i class="fa fa-search"></i></button>
                     </form>
-                </div> 
+                </div>
+                
+                <div class="error-overlay" id="error-overlay">
+                    <div class="error-box">
+                        <h2 id="error-message">Please enter an Anime</h2>
+                        <button id="error-ok-button" onclick="hideError()">OK</button>
+                    </div>
+                </div>
+               
             </header>
         </div> 
         
         <div class="carousel">
             <div class="carousel_inner">
                <div class="carousel_item carousel_item__active">
-                  <img src="assets/pics/top 1.jpg" alt="" class="carousel_img">
+                  <img src="assets/pics/top 1.png" alt="" class="carousel_img">
                </div>
                <div class="carousel_item">
                   <img src="assets/pics/top 2.jpg" alt="" class="carousel_img">
@@ -41,9 +57,9 @@
             <div class="top-ten">
                 <h2> Top 10 Anime <h2>
             </div>
+            <div class="anime-cards">
+            </div>
         </div>
-
-        <div id="anime-data"></div>
         
         <footer class="footer">
             <div class="container">

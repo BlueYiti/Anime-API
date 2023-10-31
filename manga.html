@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="icon" type="image/x-icon" href="assets/pics/mima-logo.png">
+        <link rel="stylesheet" href="style/styles.css">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+        <title>AniMima</title>
+    </head>
+    <body>
+        <div class="header">
+            <header>
+                <img src="assets/pics/mima-logo.png" alt="logo">
+                
+                <a href="index.html">
+                    <h1>AniMima</h1>
+                    <div class="logo"></div>
+                </a>
+
+                <a href="manga.html">
+                    Press me For Manga
+                </a>
+
+                <div class="search-box">
+                    <form action="">
+                        <input type="text" name="search" id="srch" placeholder="Anime">
+                        <button type="button" onclick="validateAndSearch()"><i class="fa fa-search"></i></button>
+                    </form>
+                </div>
+                
+                <div class="error-overlay" id="error-overlay">
+                    <div class="error-box">
+                        <h2 id="error-message">Please enter an Anime</h2>
+                        <button id="error-ok-button" onclick="hideError()">OK</button>
+                    </div>
+                </div>
+               
+            </header>
+        </div> 
+        
+        <div class="carousel">
+            <div class="carousel_inner">
+               <div class="carousel_item carousel_item__active">
+                  <img src="assets/pics/top 1.png" alt="" class="carousel_img">
+               </div>
+               <div class="carousel_item">
+                  <img src="assets/pics/top 2.jpg" alt="" class="carousel_img">
+               </div>
+               <div class="carousel_item">
+                  <img src="assets/pics/top 3.jpg" alt="" class="carousel_img">
+               </div>
+            </div>
+        </div>
+
+        <div class="container-manga">
+            <h2>Here are some manga</h2>
+        </div>
+        
+        <footer class="footer">
+            <div class="container">
+                <img src="assets/pics/cute-dinosaur.gif" alt="cutie">
+                <div class="footer-col">
+                    <h4>About Animima</h4>
+                    <p>Welcome to our comprehensive anime platform, where you can freely explore an extensive collection of anime series and movies. Enjoy the convenience of searching for your favorite anime titles effortlessly, while also having the opportunity to delve into the captivating world of manga associated with specific anime. Dive deeper into the enchanting narratives by accessing detailed synopses, character profiles, and genre classifications of each anime, allowing you to fully immerse yourself in the diverse and enthralling universe of Japanese animation.</p>
+                </div>
+            </div>
+       </footer>
+    </body>
+    <script type="text/javascript" src="style/script.js"></script>
+</html>
